@@ -1,0 +1,238 @@
+body {
+  font-family: "Electrolize", sans-serif;
+  margin: 0;
+  padding: 20px;
+  text-align: center;
+  color: white;
+}
+
+h1 {
+  font-family: "Sekuya", serif;
+  font-size: 40px;
+  color: rgb(255, 255, 255);
+  text-align: center;
+  letter-spacing: 6px;
+}
+
+h3 {
+  letter-spacing: 2px;
+}
+
+p {
+  line-height: 1.8;
+  text-indent: 20px;
+}
+
+a {
+  color: rgb(192, 143, 238);
+  font-weight: bold;
+  letter-spacing: 1px;
+  text-decoration: none; /* quita el subrayado de los enlaces */
+}
+
+a:hover {
+  color: white;
+}
+
+.foto-redonda {
+  border-radius: 40px;
+  border: 2px solid white;
+}
+
+/*PÁGINA DE INICIO*/
+
+.pagina-inicio {
+  background-image:
+    linear-gradient(rgba(16, 24, 37, 0.6), rgba(16, 24, 37, 0.6)),
+    url("https://images.unsplash.com/photo-1538370965046-79c0d6907d47?q=80&w=3269&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D");
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center;
+  min-height: 100vh;
+}
+
+.galeria {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 40px;
+  margin: 30px auto;
+  padding: 20px;
+}
+
+.artista {
+  text-align: center;
+  letter-spacing: 2px;
+}
+
+.texto-inicio {
+  max-width: 700px;
+  margin: 0 auto;
+  padding: 20px;
+  text-align: center;
+  line-height: 2;
+}
+
+/* Lista del índice de artistas */
+.lista-artistas {
+  display: inline-block;
+  text-align: left;
+  padding: 20px 40px;
+  border: 2px solid white;
+  border-radius: 10px;
+  margin: 20px auto;
+}
+
+/* Li principales en negrita */
+.lista-artistas > li {
+  font-weight: bold;
+  letter-spacing: 2px;
+  margin-bottom: 8px;
+}
+
+/* Sublistas dentro */
+.lista-artistas ul {
+  list-style-type: disc; /* bolitas */
+  font-weight: normal;
+  letter-spacing: 0;
+  margin-top: 4px;
+}
+
+/*PÁGINA DE RUFUS*/
+
+.pagina-rufus {
+  background-image:
+    linear-gradient(rgba(181, 112, 67, 0.7), rgba(181, 112, 67, 0.7)),
+    url("imagenes/rufus.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  min-height: 100vh;
+}
+
+.pagina-rufus h1 {
+  font-family: "Electrolize", sans-serif;
+  color: rgb(255, 210, 170);
+}
+
+.pagina-rufus .contenido-principal {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 30px;
+  margin: 20px auto;
+  padding: 20px;
+  max-width: 900px;
+}
+
+.pagina-rufus .texto {
+  font-family: "Electrolize", sans-serif;
+  width: 50%;
+  text-align: left;
+  line-height: 1.9;
+}
+
+.pagina-rufus .texto li {
+  text-indent: 0;
+}
+
+/*PÁGINA DE KOLSCH*/
+
+.pagina-kolsch {
+  background-image:
+    linear-gradient(rgba(108, 102, 79, 0.75), rgba(108, 102, 79, 0.75)),
+    url("imagenes/kolsch.png");
+  background-size: cover;
+  background-position: center top;
+  background-repeat: no-repeat;
+  min-height: 100vh;
+}
+
+.pagina-kolsch h1 {
+  font-family: "Electrolize", sans-serif;
+  color: aliceblue;
+}
+
+.pagina-kolsch .contenido-principal {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 30px;
+  margin: 20px auto;
+  padding: 20px;
+  max-width: 900px;
+}
+
+.pagina-kolsch .texto {
+  font-family: "Electrolize", sans-serif;
+  width: 50%;
+  text-align: left;
+  line-height: 1.9;
+}
+
+.pagina-kolsch .texto li {
+  text-indent: 0;
+}
+
+/*PÁGINA DE DISCLOSURE*/
+
+.pagina-disclosure {
+  background-image:
+    linear-gradient(rgba(74, 67, 115, 0.78), rgba(74, 67, 115, 0.78)),
+    url("imagenes/disclo.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  min-height: 100vh;
+  color: white;
+}
+
+.pagina-disclosure h1 {
+  font-family: "Electrolize", sans-serif;
+  color: aliceblue;
+}
+
+.pagina-disclosure .contenido-principal {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 30px;
+  margin: 20px auto;
+  padding: 20px;
+  max-width: 900px;
+}
+
+.pagina-disclosure .texto {
+  font-family: "Electrolize", sans-serif;
+  width: 50%;
+  text-align: left;
+  line-height: 1.9;
+}
+
+.pagina-disclosure .texto li {
+  text-indent: 0;
+}
+
+/*DISCOGRAFÍA — listas en artistas*/
+
+.discografia {
+  padding-left: 20px;
+  line-height: 2;
+}
+
+.discografia > li {
+  font-weight: bold; /* álbumes en negrita */
+  margin-bottom: 6px;
+  text-indent: 0;
+}
+
+.discografia ul {
+  list-style-type: none; /* sin bolitas en canciones */
+  padding-left: 10px;
+  font-weight: normal;
+}
+
+.discografia ul li {
+  text-indent: 0;
+  margin-bottom: 2px;
+}
