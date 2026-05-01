@@ -1,0 +1,212 @@
+<!--CHULETILLA ÚTIL PARA MIII: 
+La etiqueta es el "qué es" el elemento. Es la definición básica de lo que estás poniendo en la página.
+Ejemplos: <h1>, <a>, <img>, <div>, <p>.
+
+El atributo es el "cómo es" o "qué hace" ese elemento. 
+Se coloca dentro de la etiqueta para darle más información o cambiar su comportamiento.
+Ejemplos: class, id, src, href, target.
+
+
+-->
+
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!--fuentes (Orbitron y Nunito)-->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Nunito:wght@400;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="style.css" />
+
+    <title>Manolito - Robot con IA</title>
+  </head>
+
+  <body>
+    <!-- MENÚ: nav semántico con lista horizontal -->
+    <nav>
+      <ul>
+        <!--Lista desordenada" (Unordered List)-->
+        <li class="logo">🤖 MANOLITO</li>
+        <!--mi título protagonista, le añado una clase de logo para añadirle
+        cambios en el css por separado-->
+        <!--<li class="nav-links-contenedor"> anulo esta línea de momento porque no la he usado-->
+          <ul class="nav-links">
+            <li><a href="#portada">Inicio</a></li>
+            <li><a href="#fotos">Fotos</a></li>
+            <li><a href="#caracteristicas">Características</a></li>
+            <li><a href="#especificaciones">Specs</a></li>
+          </ul>
+        </li>
+        <li>
+          <a
+            href="https://www.amazon.es/s?k=robot+juguete+ia"
+            target="_blank"
+            class="boton-comprar"
+          >
+            Comprar
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+    <!-- PORTADA -->
+    <section id="portada"> <!--etiqueta section define qué es, el atributo id=portada define cómo se llama-->
+      <span class="portada-etiqueta" >⚡ Robot de juguete con IA conversacional</span> <!--contenedor genérico para texto pequeño-->
+      <h1>MANOLITO</h1>
+      <p>
+        El compañero robot con IA que aprende contigo, te cuenta cuentos y te
+        hace feliz.
+      </p>
+      <div class="portada-botones">
+        <a
+          href="https://www.amazon.es/s?k=robot+juguete+ia"
+          target="_blank"
+          class="boton-comprar"
+        >
+          Comprar ahora · 89,99€
+        </a>
+        <a href="#fotos" class="boton-secundario">Ver más ↓</a>
+      </div>
+    </section>
+
+    <!-- FOTOS -->
+    <section id="fotos">
+      <div class="titulo-seccion">
+        <span>GALERÍA</span>
+        <h2>Conoce a MANOLITO</h2>
+      </div>
+
+      <div class="galeria">
+        <div class="foto-card foto-grande">
+          <img
+            src="https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=800&q=80"
+            alt="Manolito en acción"
+          />
+        </div>
+        <div class="foto-card">
+          <img
+            src="https://images.unsplash.com/photo-1535378917042-10a22c95931a?w=800&q=80"
+            alt="Diseño futurista"
+          />
+        </div>
+        <div class="foto-card">
+          <img
+            src="https://images.unsplash.com/photo-1563207153-f403bf289096?w=800&q=80"
+            alt="Hecho para jugar"
+          />
+        </div>
+      </div>
+    </section>
+
+    <!-- CARACTERÍSTICAS -->
+    <section id="caracteristicas">
+      <div class="titulo-seccion">
+        <span>LO QUE PUEDE HACER</span>
+        <h2>Características</h2>
+      </div>
+
+      <div class="grid-caracteristicas">
+        <div class="card-caracteristica">
+          <span class="card-icon">🗣️</span>
+          <h3>Conversación con IA</h3>
+          <ul>
+            <li>Responde preguntas en tiempo real</li>
+            <li>Más de 10.000 temas de conversación</li>
+            <li>Aprende tu nombre y preferencias</li>
+            <li>Disponible en 8 idiomas</li>
+            <li>Voz natural con entonación</li>
+          </ul>
+        </div>
+
+        <div class="card-caracteristica">
+          <span class="card-icon">📚</span>
+          <h3>Aprendizaje</h3>
+          <ul>
+            <li>Matemáticas interactivas</li>
+            <li>Ciencias con experimentos guiados</li>
+            <li>Historia y geografía</li>
+            <li>Se adapta a tu nivel</li>
+            <li>Certificados de logros</li>
+          </ul>
+        </div>
+
+        <div class="card-caracteristica">
+          <span class="card-icon">🎭</span>
+          <h3>Entretenimiento</h3>
+          <ul>
+            <li>Más de 500 cuentos originales</li>
+            <li>Juegos de preguntas y respuestas</li>
+            <li>Chistes y acertijos</li>
+            <li>Canta canciones personalizadas</li>
+            <li>Modo aventura interactiva</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ESPECIFICACIONES -->
+    <section id="especificaciones">
+      <div class="titulo-seccion">
+        <span>DETALLES TÉCNICOS</span>
+        <h2>Especificaciones</h2>
+      </div>
+
+      <div class="specs-contenedor">
+        <div class="spec-item">
+          <span class="spec-nombre">Batería</span>
+          <span class="spec-valor">8 horas</span>
+        </div>
+        <div class="spec-item">
+          <span class="spec-nombre">Conectividad</span>
+          <span class="spec-valor">WiFi + Bluetooth</span>
+        </div>
+        <div class="spec-item">
+          <span class="spec-nombre">Idiomas</span>
+          <span class="spec-valor">8 idiomas</span>
+        </div>
+        <div class="spec-item">
+          <span class="spec-nombre">Edad recomendada</span>
+          <span class="spec-valor">4 - 12 años</span>
+        </div>
+        <div class="spec-item">
+          <span class="spec-nombre">Peso</span>
+          <span class="spec-valor">480g</span>
+        </div>
+        <div class="spec-item">
+          <span class="spec-nombre">Procesador</span>
+          <span class="spec-valor">IA integrada</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA FINAL -->
+    <section id="cta">
+      <h2>¿Estamos ready para conocer a<br />MANOLITO?</h2>
+      <p>El regalo perfecto que aprende y crece contigo.</p>
+      <span class="precio">89,99€</span>
+      <a
+        href="https://www.amazon.es/s?k=robot+juguete+ia"
+        target="_blank"
+        class="boton-comprar"
+      >
+        Comprar ahora →
+      </a>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+      <p>
+        © 2026 Manolito Robotics · Diseñado por <span>Alba Reche</span> · Hecho
+        con HTML y CSS 🤯
+      </p>
+    </footer>
+  </body>
+</html>

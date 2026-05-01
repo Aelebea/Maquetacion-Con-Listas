@@ -1,0 +1,450 @@
+/*Holaa, perdonad pero me voy a poner varios comentarios en todo,
+quiero entender perfectamente la función de cada línea*/
+
+/*Los navegadores vienen con márgenes por defecto 
+que molestan. Este * es un selector universal que le dice a todo: 
+"quítale cualquier margen y espacio que traigas de fábrica, vamos 
+a empezar de cero".*/
+
+* {
+  margin: 0; /* Elimina el margen exterior por defecto */
+  padding: 0; /* Elimina el espacio interior por defecto */
+  box-sizing: border-box; /* Hace que el ancho incluya el borde y relleno, evita que las cajas se desborden */
+}
+
+body {
+  font-family: "Nunito", sans-serif; /* Define la tipografía para toda la web */
+  background-color: #0a0a0f;
+  color: white;
+}
+
+/*MENÚ DE NAVEGACIÓN*/
+
+nav {
+  background-color: rgba(10, 10, 15, 0.95);
+  padding: 15px 40px;
+  border-bottom: 1px solid rgba(0, 212, 255, 0.2);
+  position: sticky; /* se queda fijo arriba al hacer scroll */
+  top: 0;
+  z-index: 1;
+}
+
+/* Lista principal del menú en fila */
+nav > ul {
+  /*Con el >, le dices al navegador: 
+  "Solo quiero que afectes a la lista principal, la que es hija directa del nav, no a las que están más adentro*/
+  list-style: none;
+  display: flex; /*organiza los elementos hijos en una fila horizontal.*/
+  justify-content: space-between; /*mueve los elementos a los extremos, dejando el máximo espacio posible entre ellos.*/
+  align-items: center; /*que se coloquen justo en el medio del bloque verticalmente*/
+  /*justify-content: Controla la alineación en el eje principal (de izquierda a derecha).
+    align-items: Controla la alineación en el eje transversal (de arriba a abajo, o verticalmente). */
+}
+
+/* Logo */
+.logo {
+  /* el (class="logo") de mi html*/
+  font-family: "Orbitron", sans-serif;
+  font-size: 1.2rem; /*rem es una medida relativa. Significa "toma el tamaño de letra base de la página y multiplícalo por 1.2". Es mucho mejor que poner "px" (píxeles), porque así la letra se adapta si el usuario cambia el tamaño de fuente de su navegador.*/
+  color: #00d4ff;
+  font-weight: 900; /*Controla el "grosor" o peso de la letra.*/
+  letter-spacing: 3px; /*Esto controla el espacio entre cada letra.*/
+}
+
+/* Los links del centro también en fila */
+.nav-links {
+  /*con esta clase (class="nav-links") que puse en el html, se le aplican los siguiente cambios a cualqueir elemento que la tenga. en mi caso en la lista (ul) que contiene los enlaces de navegación (inicio,fotos etc)*/
+  list-style: none; /*por defecto el html pone un punto (bullet point) delante de cada elemento d la lista (ul). en esta línea le digo que quite esos puntos. así puedo crear un menú limpio, como botones, no como una lista de la compra.*/
+  display: flex; /*En lugar de poner cada enlace uno debajo del otro en vertical, ponlos todos en fila horizontal.*/
+  gap: 10px; /*me pone 10px de espacio entre cada enlace, más fácil que añadir a cada elemento (margin-right: 10px) gap lo hace todo automático y ordenado.*/
+}
+
+/* Los enlaces */
+nav a {
+  /*Este selector es muy específico. Le dice al navegador: "Busca dentro de la etiqueta <nav> todos los elementos <a> (que son los enlaces) y aplícales estos estilos".*/
+  text-decoration: none; /*Por defecto, los navegadores subrayan todos los enlaces y los ponen en azul. Esta línea quita el subrayado para que el diseño se vea más minimalista.*/
+  color: white;
+  font-size: 0.9rem;
+  padding: 8px 16px; /*8px relleno arriba y abajo / 16px rellenos a los lados (izq-der). así parecen botones*/
+  border-radius: 6px; /*Redondeo esquinas*/
+  transition: all 0.3s; /*cuando el usuario pase el ratón por encima (hover) el navegador tardará 0.3 secs en cambiar el color.*/
+}
+
+nav a:hover {
+  background-color: rgba(
+    0,
+    212,
+    255,
+    0.1
+  ); /*El 0.1 final es la opacidad (transparencia).*/
+  color: #00d4ff; /*Cambia la letra a azulito*/
+}
+
+/*BOTÓN DE COMPRAR*/
+
+.boton-comprar {
+  display: inline-block; /*me permite darle tamaño de caja sin saltar de línea*/
+  text-decoration: none;
+  background-color: #ff6b2b;
+  color: white;
+  padding: 14px 32px; /*Ahora que tengo la caja gracias al inline-block, inflo el interior 14 píxeles arriba/abajo y 32 a los lados"
+  es decir uno crea la estructura (inline-block) y el otro el tamaño (padding)*/
+  border-radius: 100px; /*La formita de píldora bonita para mi botónnn :D */
+  font-size: 1rem;
+  font-weight: 800;
+  box-shadow: 0 6px 25px rgba(255, 107, 43, 0.5); /*Crea una sombra debajo del botón 
+  usando el mismo color naranja (#ff6b2b) con un 50% de transparencia (0.5). Esto hace 
+  que el botón parezca "iluminar" la parte de abajo*/
+  transition: all 0.3s;
+  cursor: pointer; /*Esto fuerza a que, cuando el usuario ponga el ratón sobre el botón, 
+  el cursor cambie automáticamente a la famosa "manito" que indica que ese elemento es 
+  interactivo.*/
+}
+
+.boton-comprar:hover {
+  background-color: #cc4400;
+  box-shadow: 0 10px 30px rgba(255, 107, 43, 0.7);
+  transform: translateY(-2px); /* sube un poco al hacer hover */
+}
+
+/* Botón secundario */
+.boton-secundario {
+  display: inline-block;
+  text-decoration: none;
+  color: #00d4ff;
+  padding: 14px 32px;
+  border-radius: 100px;
+  border: 2px solid #00d4ff; /*En lugar de rellenar el botón con un 
+  color sólido, le pongo un borde de 2 píxeles de grosor.
+  Se llama "botón fantasma" (ghost button). 
+  Es un diseño muy limpio que permite ver el fondo a través del botón.*/
+  background-color: transparent; /*Le decimos al botón que el fondo no tenga color. 
+  Es completamente transparente. El azul solo aparece en el borde y en el texto.*/
+  font-size: 1rem;
+  font-weight: 700;
+  transition: all 0.3s;
+  cursor: pointer;
+}
+
+.boton-secundario:hover {
+  background-color: rgba(
+    0,
+    212,
+    255,
+    0.1
+  ); /*Como el botón estaba 
+  transparente (background-color: transparent), al pasar el ratón, 
+  le añadimos un fondo azul muy suave y casi invisible 
+  (ese 0.1 de opacidad).*/
+  transform: translateY(-2px);
+}
+
+/*PORTADA*/
+
+#portada {
+  background-color: #373e0d;
+  padding: 120px 40px;
+  text-align: center; /*Le dice a todo lo que está dentro de este bloque 
+  (el título, el párrafo, los botones) que se alinee perfectamente en el 
+  centro de la pantalla.*/
+  background-image: radial-gradient(
+    /*Significa que el color sale de un punto central y se expande en círculos*/
+    ellipse at 50% 0%,
+    /*Le dice al navegador: "Pon el centro de la luz en el medio (50%) de la parte de arriba (0%)*/
+    rgba(255, 0, 0, 0.1) 50%,
+    transparent 70%
+  );
+}
+
+/*Este bloque es el encargado de la etiqueta informativa 
+que aparece justo encima del título principal 
+("Robot de juguete con IA conversacional")*/
+.portada-etiqueta {
+  display: inline-block;
+  background-color: rgba(0, 212, 255, 0.1);
+  border: 1px solid #00d4ff;
+  color: #00d4ff;
+  padding: 6px 18px;
+  border-radius: 100px;
+  font-size: 0.8rem;
+  margin-bottom: 24px; /*Empuja hacia abajo al título que viene después. 
+  Sin esto, el título estaría pegado a la etiqueta.*/
+  letter-spacing: 1px;
+}
+
+/*el estilo que hace que mi "MANOLITO" parezca un holograma futurista.*/
+#portada h1 {
+  font-family: "Orbitron", sans-serif;
+  font-size: 80px; /*bien grandote*/
+  color: #00d4ff;
+  margin-bottom: 20px; /*Añade un poquito de espacio debajo del título 
+  para que no se pegue al párrafo de descripción que viene después.*/
+  letter-spacing: 10px; /*Al separar tanto las letras, el título se ve 
+  más elegante, ligero y menos "apretado".*/
+  text-shadow: 0 0 40px rgba(0, 212, 255, 0.5); /*Esto no es una sombra normal 
+  que se proyecta hacia un lado. 
+  Es una sombra difusa que rodea todo el texto.
+0 0: Le dice al navegador: "no muevas la sombra ni a la derecha ni hacia abajo, déjala centrada".
+40px: Es el tamaño del "difuminado" (lo borrosa que es la sombra).
+rgba(0, 212, 255, 0.5): Es el color azul con 50% de opacidad.*/
+}
+
+/* "El compañero robot con IA que aprende contigo, te cuenta cuentos y te hace feliz." */
+#portada p {
+  font-size: 1.2rem;
+  color: #ffffff;
+  max-width: 500px; /*Al limitarlo a 500px, te aseguras de que el ojo no tenga que recorrer distancias 
+  excesivas al saltar de línea.*/
+  margin: 0 auto 40px; /*auto: El truco para centrar bloques horizontalmente (le dice al navegador: "reparte el espacio sobrante a izquierda y derecha por igual").
+  40px: Margen inferior, para separar el párrafo de los botones de acción (Comprar/Ver más).*/
+  line-height: 1.7; /*Define la altura entre líneas. Un valor de 1.7 es generoso y le da "aire" al texto. 
+  Si fuera 1.0, las líneas estarían pegadas y el párrafo parecería un bloque sólido difícil de leer.*/
+}
+
+.portada-botones {
+  display: flex; /*Los elementos que están dentro de este contenedor 
+  (mis botones) se van a comportar como una fila flexible*/
+  gap: 16px; /*crea un "espacio inteligente" de 16 píxeles solo entre márgenes. 
+  Si añades un tercer botón, el espacio se mantiene automáticamente.*/
+  justify-content: center; /*Le dice a la "caja flexible" que empuje todo su contenido hacia el medio. Así, los botones siempre aparecerán perfectamente centrados en la pantalla, sin importar el ancho del monitor.*/
+}
+
+/*TÍTULO DE SECCIÓN: GALERÍA - LO QUE PUEDE HACER - DETALLES TÉCNICOS */
+
+.titulo-seccion {
+  text-align: center; /*asegura que todo lo que contenga esté centrado.*/
+  margin-bottom: 50px; /*crea un respiro de 50px antes de que empiece el contenido de la sección.*/
+}
+
+/*GALERÍA*/
+.titulo-seccion span {
+  display: block; /*Al convertirlo en block, le obligo a ocupar toda su 
+  fila, lo que a su vez empuja a cualquier elemento que esté debajo (el h2) 
+  a la línea siguiente. Es el responsable del salto de línea.*/
+  color: #00d4ff;
+  font-size: 0.8rem;
+  letter-spacing: 4px;
+  margin-bottom: 10px;
+  text-transform: uppercase; /*Convierte todo el texto a MAYÚSCULAS 
+  automáticamente.*/
+}
+
+/*Conoce a MANOLITO*/
+.titulo-seccion h2 {
+  font-family: "Orbitron", sans-serif;
+  font-size: 2rem;
+  color: white;
+}
+
+/*FOTOS*/
+
+#fotos {
+  padding: 80px 40px; /*Espacio alrededor. 
+  80px arriba/abajo separan esta sección de lo que haya antes y después.
+  40px a los lados aseguran que las fotos no se peguen a los bordes en móviles.*/
+  background-color: #0a0a0f;
+}
+
+.galeria {
+  display: flex;
+  gap: 20px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.foto-card {
+  border-radius: 16px;
+  overflow: hidden; /*aunque la foto se salga de las esquinas redondeadas, 
+  esta propiedad la recorta, Sin esto, la foto cuadrada sobresaldría por las esquinas.*/
+  border: 1px solid rgba(0, 212, 255, 0.2);
+  transition: border-color 0.3s;
+}
+
+.foto-card:hover {
+  border-color: #00d4ff;
+}
+
+.foto-card img {
+  width: 100%;
+  display: block;
+  height: 250px;
+  object-fit: cover; /*es como un "zoom inteligente".
+  estira la imagen hasta llenar el espacio sin deformarla (no se ve estirada ni aplastada), 
+  simplemente recorta lo que sobra.*/
+}
+
+.foto-grande {
+  flex: 2; /* ocupa el doble de espacio que las otras */
+}
+
+/*CARACTERÍSTICAS*/
+
+#caracteristicas {
+  padding: 80px 40px;
+  background-color: #0d1b3e;
+}
+
+.grid-caracteristicas {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap; /*Si el usuario entra desde un móvil y no hay espacio 
+  para las 3 tarjetas, wrap le dice al navegador: 
+  "Si no caben, pon una debajo de otra automáticamente".*/
+  justify-content: center;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.card-caracteristica {
+  background-color: rgba(
+    255,
+    255,
+    255
+  ); /*Si al final de esta línea, osea, del 255, le añadiese
+  por ej: 0.03, se le añadiría a las tarjetas transparencia del color blanco y se verían más claras
+  en contraste con el fondo, pero las prefiero así. lo dejo aquí como dato informativo para mi*/
+  border: 1px solid rgba(0, 212, 255, 0.2);
+  border-radius: 20px;
+  padding: 30px;
+  width: 300px;
+  transition: all 0.3s;
+}
+
+.card-caracteristica:hover {
+  border-color: #00d4ff;
+  background-color: rgba(0, 212, 255, 0.05);
+  transform: translateY(-5px);
+}
+
+/*los iconitos*/
+.card-icon {
+  font-size: 2.5rem;
+  display: block;
+  margin-bottom: 15px;
+}
+
+/* Conversación con IA / Aprendizaje / Entretenimiento */
+.card-caracteristica h3 {
+  font-family: "Orbitron", sans-serif;
+  font-size: 1rem;
+  color: #00d4ff;
+  margin-bottom: 16px;
+  letter-spacing: 1px;
+}
+
+.card-caracteristica ul {
+  list-style: none; /* none para borrar el estilo de lista con puntitos que aparece por defecto
+  list-style: none; (borra el estilo aburrido que trae el navegador por defecto.)
+
+::before te permite inyectar tu propio diseño personalizado (la flecha azul).
+que aparece más abajooooo*/
+}
+
+.card-caracteristica ul li {
+  color: #a0b0d0;
+  font-size: 0.9rem;
+  padding: 8px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  line-height: 1.4;
+}
+
+/* aquíííí (content: "→ ";) ¡Aquí es donde añado mi propio diseño! */
+.card-caracteristica ul li::before {
+  content: "→ "; /* flechita delante de cada item */
+  color: #00d4ff;
+}
+
+/*ESPECIFICACIONES*/
+
+#especificaciones {
+  padding: 80px 40px;
+  background-color: #0a0a0f;
+}
+
+.specs-contenedor {
+  max-width: 900px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  justify-content: center;
+}
+
+.spec-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 24px;
+  background-color: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 12px;
+  width: 48%;
+  transition: border-color 0.3s;
+}
+
+.spec-item:hover {
+  border-color: #00d4ff;
+}
+
+.spec-nombre {
+  color: #a0b0d0;
+  font-size: 0.9rem;
+}
+
+.spec-valor {
+  color: #00d4ff;
+  font-family: "Orbitron", sans-serif;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+/*CTA FINAL*/
+
+#cta {
+  padding: 100px 40px;
+  text-align: center;
+  background-color: #0d1b3e;
+  background-image: radial-gradient(
+    ellipse at 50% 100%,
+    rgba(0, 212, 255, 0.08) 0%,
+    transparent 70%
+  );
+}
+
+#cta h2 {
+  font-family: "Orbitron", sans-serif;
+  font-size: 3rem;
+  margin-bottom: 20px;
+  line-height: 1.3;
+}
+
+#cta p {
+  color: #a0b0d0;
+  font-size: 1.1rem;
+  margin-bottom: 30px;
+}
+
+.precio {
+  display: block;
+  font-family: "Orbitron", sans-serif;
+  font-size: 5rem;
+  font-weight: 900;
+  color: #00d4ff;
+  margin-bottom: 40px;
+  text-shadow: 0 0 30px rgba(0, 212, 255, 0.4);
+}
+
+/*FOOTER*/
+
+footer {
+  background-color: black;
+  padding: 30px;
+  text-align: center;
+  color: #a0b0d0;
+  font-size: 0.85rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+footer span {
+  color: #00d4ff;
+}
